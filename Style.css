@@ -1,0 +1,415 @@
+
+/* =================================
+   NAVIDAD MÁGICA - ESTILOS GENERALES
+================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --verde: #123d2b;
+    --verde-claro: #1d6041;
+    --rojo: #9e2638;
+    --dorado: #e8c777;
+    --blanco: #fffaf0;
+    --texto: #f9f5e9;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--verde);
+    overflow: hidden;
+}
+
+/* =================================
+   PANTALLAS
+================================= */
+
+.pantalla {
+    display: none;
+    width: 100%;
+    min-height: 100vh;
+    height: 100vh;
+    position: relative;
+    overflow: hidden;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    text-align: center;
+    padding: 25px;
+}
+
+.pantalla.activa {
+    display: flex;
+    animation: aparecer 1s ease;
+}
+
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: scale(1.03);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* =================================
+   PRIMERA PANTALLA
+================================= */
+
+#inicio {
+    color: var(--texto);
+    background:
+        radial-gradient(circle at 50% 30%, #276344, transparent 55%),
+        linear-gradient(135deg, #061c15, #123d2b, #071c16);
+}
+
+#inicio h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(38px, 6vw, 65px);
+    color: var(--dorado);
+    margin: 20px 0;
+    text-shadow: 0 0 25px #e8c77755;
+}
+
+.subtitulo {
+    color: var(--dorado);
+    letter-spacing: 4px;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.descripcion {
+    color: #f5ead4;
+    font-size: 16px;
+    margin: 10px 0 25px;
+}
+
+.estrellas {
+    color: var(--dorado);
+    font-size: 35px;
+    letter-spacing: 15px;
+    animation: brillar 2s infinite alternate;
+}
+
+.arbol {
+    border: none;
+    background: transparent;
+    font-size: 125px;
+    cursor: pointer;
+    filter: drop-shadow(0 0 25px #e8c77777);
+    animation: flotar 3s infinite ease-in-out;
+    transition: transform .3s;
+}
+
+.arbol:hover {
+    transform: scale(1.15);
+}
+
+@keyframes flotar {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-18px);
+    }
+}
+
+.instruccion {
+    color: #e8d9b8;
+    font-size: 13px;
+    margin-top: 20px;
+}
+
+/* =================================
+   SEGUNDA PANTALLA
+================================= */
+
+#bienvenida {
+    background:
+        radial-gradient(circle at top, #286746, transparent 60%),
+        linear-gradient(145deg, #071b14, #16432e, #091e16);
+    color: white;
+}
+
+#bienvenida h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(35px, 5vw, 55px);
+    color: var(--dorado);
+    margin: 25px 0;
+    z-index: 2;
+}
+
+#bienvenida p {
+    max-width: 550px;
+    line-height: 1.8;
+    color: #f5ead4;
+    z-index: 2;
+}
+
+.decoracion-navidad {
+    font-size: 65px;
+    margin-bottom: 15px;
+    animation: flotar 3s infinite ease-in-out;
+}
+
+.luces {
+    position: absolute;
+    top: 10%;
+    font-size: 45px;
+    color: var(--dorado);
+    animation: brillar 1.5s infinite alternate;
+}
+
+@keyframes brillar {
+    from {
+        opacity: .4;
+        filter: brightness(.8);
+    }
+
+    to {
+        opacity: 1;
+        filter: brightness(1.5);
+    }
+}
+
+/* =================================
+   BOTONES
+================================= */
+
+.boton {
+    padding: 15px 30px;
+    border: none;
+    border-radius: 30px;
+    margin-top: 28px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all .3s ease;
+}
+
+#bienvenida .boton {
+    background: var(--dorado);
+    color: #173a29;
+    z-index: 3;
+}
+
+.boton:hover {
+    transform: translateY(-4px) scale(1.04);
+    box-shadow: 0 8px 25px #00000035;
+}
+
+/* =================================
+   TERCERA PANTALLA
+   TARJETA COMPACTA
+================================= */
+
+#invitacion {
+    background:
+        radial-gradient(circle at top, #246344, transparent 65%),
+        linear-gradient(135deg, #071c15, #123d2b);
+
+    overflow-y: auto;
+    justify-content: flex-start;
+    padding: 20px 15px;
+}
+
+/* TARJETA PRINCIPAL */
+
+.tarjeta {
+    width: min(92%, 460px);
+    background: var(--blanco);
+    border: 3px solid var(--dorado);
+    border-radius: 20px;
+    padding: 25px 28px;
+    margin: auto;
+    box-shadow: 0 15px 45px #00000045;
+    position: relative;
+    flex-shrink: 0;
+}
+
+/* TÍTULO */
+
+.tarjeta h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 30px;
+    color: var(--verde);
+    margin: 12px 0;
+}
+
+.tarjeta h2 {
+    font-family: 'Playfair Display', serif;
+    color: var(--rojo);
+    font-size: 20px;
+}
+
+/* TEXTOS */
+
+.tarjeta p {
+    color: #4c5048;
+    line-height: 1.6;
+    margin: 12px 0;
+    font-size: 14px;
+}
+
+/* DECORACIONES */
+
+.decoracion {
+    font-size: 23px;
+    color: var(--dorado);
+    letter-spacing: 5px;
+    margin-bottom: 8px;
+}
+
+.tarjeta .subtitulo {
+    color: var(--rojo);
+    font-size: 12px;
+    margin-top: 10px;
+}
+
+/* INFORMACIÓN DEL EVENTO */
+
+.datos {
+    background: #f1eee3;
+    border-left: 4px solid var(--dorado);
+    border-radius: 10px;
+    padding: 11px 14px;
+    margin: 9px 0;
+    text-align: left;
+    color: var(--verde);
+}
+
+.datos strong {
+    display: block;
+    color: var(--rojo);
+    font-size: 12px;
+    margin-bottom: 5px;
+}
+
+.datos span {
+    font-size: 14px;
+}
+
+.despedida {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    color: var(--rojo) !important;
+}
+
+/* =================================
+   RESPUESTA DE INVITACIÓN
+================================= */
+
+.respuesta h3 {
+    color: var(--verde);
+    margin: 18px 0 12px;
+    font-size: 17px;
+}
+
+#nombreInvitado {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #d9c99c;
+    border-radius: 10px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    outline-color: var(--verde-claro);
+}
+
+.botones {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.si {
+    background: var(--verde);
+    color: white;
+}
+
+.no {
+    background: #f0e2df;
+    color: var(--rojo);
+}
+
+.botones .boton {
+    margin-top: 15px;
+    padding: 12px 18px;
+    font-size: 13px;
+}
+
+#mensajeRespuesta {
+    color: var(--verde);
+    font-weight: 600;
+    min-height: 25px;
+}
+
+/* =================================
+   NIEVE ANIMADA
+================================= */
+
+.nieve {
+    position: absolute;
+    top: -20px;
+    color: white;
+    pointer-events: none;
+    user-select: none;
+    animation: caer linear infinite;
+    z-index: 5;
+}
+
+@keyframes caer {
+    to {
+        transform: translateY(110vh) translateX(35px) rotate(360deg);
+    }
+}
+
+/* =================================
+   RESPONSIVE - CELULARES
+================================= */
+
+@media (max-width: 480px) {
+
+    #invitacion {
+        padding: 15px 12px;
+    }
+
+    .tarjeta {
+        width: 100%;
+        padding: 22px 18px;
+    }
+
+    .tarjeta h1 {
+        font-size: 27px;
+    }
+
+    .tarjeta h2 {
+        font-size: 19px;
+    }
+
+    .tarjeta p {
+        font-size: 14px;
+    }
+
+    .arbol {
+        font-size: 100px;
+    }
+
+    .botones {
+        flex-direction: column;
+    }
+
+    .botones .boton {
+        width: 100%;
+        margin-top: 10px;
+    }
+}

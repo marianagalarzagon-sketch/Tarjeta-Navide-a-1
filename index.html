@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Navidad Mágica 🎄</title>
+
+    <link rel="stylesheet" href="Style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- MÚSICA -->
+    <audio id="musica" loop>
+        <source src="We wish you a merry christmas (Letra+ PRONUNCIACIÓN) [Especial-navidad].mp4" type="audio/mpeg">
+    </audio>
+
+    <!-- PANTALLA 1: INICIO -->
+    <section id="inicio" class="pantalla activa">
+
+        <div class="estrellas">✦ ✧ ✦</div>
+
+        <p class="subtitulo">UNA ÉPOCA LLENA DE MAGIA</p>
+
+        <h1>La magia de la Navidad</h1>
+
+        <p class="descripcion">
+            Hay momentos especiales que merecen ser compartidos.
+        </p>
+
+        <button class="arbol" onclick="abrirInvitacion()">
+            🎄
+        </button>
+
+        <p class="instruccion">
+            Toca el árbol para descubrir la sorpresa
+        </p>
+
+    </section>
+
+
+    <!-- PANTALLA 2: BIENVENIDA -->
+    <section id="bienvenida" class="pantalla">
+
+        <div class="luces">✨</div>
+
+        <div class="decoracion-navidad">
+            🎅 🎁 ❄️
+        </div>
+
+        <h1>¡La Navidad ha llegado!</h1>
+
+        <p>
+            Una época para compartir, sonreír y crear recuerdos inolvidables.
+        </p>
+
+        <button class="boton" onclick="mostrarInvitacion()">
+            Descubrir invitación 💌
+        </button>
+
+    </section>
+
+
+    <!-- PANTALLA 3: INVITACIÓN -->
+    <section id="invitacion" class="pantalla">
+
+            <article class="tarjeta">
+
+            <div class="decoracion">❄️ ✨ 🎄 ✨ ❄️</div>
+
+            <p class="subtitulo">ESTÁS INVITADO/A</p>
+
+            <h1>¡Celebremos juntos la Navidad!</h1>
+
+            <h2>Una noche mágica</h2>
+
+            <p>
+                La Navidad es mucho más especial cuando la compartimos
+                con las personas que queremos.
+
+                Por eso, quiero invitarte a disfrutar de un momento
+                lleno de alegría, amor y espíritu navideño.
+            </p>
+
+            <div class="datos">
+                <strong>📅 FECHA</strong>
+                <span>24 de diciembre</span>
+            </div>
+
+            <div class="datos">
+                <strong>🕒 HORA</strong>
+                <span>08:00 PM</span>
+            </div>
+
+            <div class="datos">
+                <strong>📍 LUGAR</strong>
+                <span>Ciudad Tintal 2 Etapa 8</span>
+            </div>
+
+            <p class="despedida">
+                ¡Espero que puedas acompañarme! ❤️
+            </p>
+
+    <!-- ARCHIVO JAVASCRIPT -->
+    <script src="script.js"></script>
+
+</body>
+</html>
